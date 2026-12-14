@@ -11,7 +11,6 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.117.3",
     "@tailwindcss/vite": "latest",
     "@vitejs/plugin-react": "latest",
     "clsx": "latest",
