@@ -17,7 +17,7 @@ export default function WavyBackgroundDemo() {
       <div className="fixed right-5 top-5 z-50 w-64 sm:right-8 sm:top-8 sm:w-72">
         <CardDemo />
       </div>
-      <div id="quizzes" className="fixed left-1/2 top-20 z-20 flex -translate-x-1/2 justify-center">
+      <div id="quizzes" className="fixed left-1/2 top-16 z-20 flex -translate-x-1/2 justify-center sm:top-[4.25rem]">
         <EvervaultCardDemo />
       </div>
     </WavyBackground>

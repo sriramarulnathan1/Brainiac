@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: dark;
+}
+
 html,
 body,
 #root {
   min-height: 100%;
   margin: 0;
+  color-scheme: dark;
 }
 
 body {

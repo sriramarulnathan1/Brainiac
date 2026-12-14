@@ -55,14 +55,14 @@ export default function CardDemo() {
           {logoutError && <p role="alert" className="mt-2 text-xs text-rose-300">{logoutError}</p>}
         </div>
       ) : (
-        <button type="button" onClick={() => setLoginOpen(true)} aria-label="Open sign in or sign up" className="relative flex h-16 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-white/[0.025] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+        <button type="button" onClick={() => setLoginOpen(true)} aria-label="Open sign in or sign up" className="relative flex h-16 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-cyan-300/20 bg-black/45 backdrop-blur-md transition hover:border-cyan-300/45 hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
           <div className="flex items-center gap-1.5">
             {tools.map((tool, index) => (
               <motion.div
                 key={tool.className}
                 animate={{ y: [0, -4, 0], scale: [1, 1.08, 1] }}
                 transition={{ duration: 1.6, delay: index * 0.12, repeat: Infinity, repeatDelay: 1 }}
-                className={cn("flex shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] font-semibold text-white shadow-[inset_0_0_12px_rgba(255,255,255,0.12)]", tool.className)}
+                className={cn("flex shrink-0 items-center justify-center rounded-full border border-cyan-200/20 bg-slate-950/75 font-semibold text-cyan-50 shadow-[inset_0_0_12px_rgba(56,189,248,0.22)]", tool.className)}
               >
                 {tool.label}
               </motion.div>
