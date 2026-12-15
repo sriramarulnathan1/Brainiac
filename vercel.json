@@ -1,23 +1,51 @@
 {
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "functions": {
-    "api/index.mjs": {
-      "includeFiles": "CYBERPUNKQUIZ/data/questions.json"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "vite"
+    },
+    "cyberpunkquiz": {
+      "root": "CYBERPUNKQUIZ",
+      "framework": "express"
     }
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/index.mjs?__route=$1"
+      "source": "/quiz",
+      "destination": {
+        "service": "cyberpunkquiz"
+      }
+    },
+    {
+      "source": "/quiz/(.*)",
+      "destination": {
+        "service": "cyberpunkquiz"
+      }
     },
     {
       "source": "/preview",
-      "destination": "/preview/index.html"
+      "destination": {
+        "service": "cyberpunkquiz"
+      }
     },
     {
-      "source": "/preview/",
-      "destination": "/preview/index.html"
+      "source": "/preview/(.*)",
+      "destination": {
+        "service": "cyberpunkquiz"
+      }
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "cyberpunkquiz"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
     }
   ]
 }
