@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const config = {
-  port: parseInt(process.env.PORT || '3000', 10),
+  port: parseInt(process.env.PORT || '3001', 10),
   nodeEnv: process.env.NODE_ENV || 'development',
   questionsPerGame: parseInt(process.env.QUESTIONS_PER_GAME || '30', 10),
   timeLimitSec: parseInt(process.env.TIME_LIMIT_SEC || '20', 10),

@@ -3613,5 +3613,200 @@
     "explanation": "When N exceeds K, density-dependent limiting factors (food scarcity, disease, territory competition) reduce growth rate below zero.",
     "active": true,
     "id": 241
+  },
+  {
+    "category": "CA",
+    "difficulty": "hard",
+    "question": "Under corporate taxation Section 158, what consequence applies when an enterprise delays advance tax installment #3?",
+    "options": [
+      "The company's operating commercial license is revoked immediately without notice",
+      "The board of directors is prohibited from approving quarterly dividends for five years",
+      "All international supplier contracts are deemed null and void by the revenue authorities",
+      "Mandatory interest is levied under Section 234C on the shortfall of returned income"
+    ],
+    "correctIndex": 3,
+    "explanation": "Interest under Section 234C is charged for deferment of advance tax installments according to statutory percentage cutoffs.",
+    "active": true,
+    "id": 242
+  },
+  {
+    "category": "CA",
+    "difficulty": "medium",
+    "question": "In management accounting, if a company incurs Fixed Costs of $42,23,90,000 and achieves a P/V ratio of 40%, what is its Break-Even Sales value?",
+    "options": [
+      "$76,03,02,000",
+      "$10,55,97,500",
+      "$1,05,59,75,000",
+      "$21,11,95,000"
+    ],
+    "correctIndex": 2,
+    "explanation": "Break-Even Point in sales value is calculated as Fixed Costs divided by the Profit-Volume (P/V) ratio.",
+    "active": true,
+    "id": 243
+  },
+  {
+    "category": "CA",
+    "difficulty": "hard",
+    "question": "Under auditing standard SA 664, what is the primary duty of an external auditor when assessing internal control deficiencies of class Level-1?",
+    "options": [
+      "Directly alter the general ledger journal entries to compensate for the control deficiency",
+      "Double the audited entity's tax liability for the upcoming assessment cycle",
+      "Resign immediately without submitting an audit memorandum to the regulators",
+      "Evaluate the magnitude of potential misstatement and communicate significant deficiencies in writing to governance"
+    ],
+    "correctIndex": 3,
+    "explanation": "Auditing standards require auditors to evaluate deficiencies and report significant matters to Those Charged With Governance (TCWG).",
+    "active": true,
+    "id": 244
+  },
+  {
+    "category": "CA",
+    "difficulty": "medium",
+    "question": "When calculating Depreciation on capital equipment valued at $2,93,03,50,000 under the Written Down Value (WDV) method at 10%, what is the principal accounting characteristic?",
+    "options": [
+      "Depreciation expense progressively decreases each successive year as the asset carrying value declines",
+      "The asset value is written down to zero in the second operating quarter regardless of lifespan",
+      "Depreciation expense remains strictly identical every year until salvage value is reached",
+      "No depreciation is recognized until the asset is completely liquidated"
+    ],
+    "correctIndex": 0,
+    "explanation": "The WDV (diminishing balance) method applies a fixed percentage to the reducing net book value each financial year.",
+    "active": true,
+    "id": 245
+  },
+  {
+    "category": "Programming",
+    "difficulty": "easy",
+    "question": "Which HTTP response status code is RFC-mandated when a REST API client submits a request that conflicts with the current server resource state (e.g., duplicate transaction #71387)?",
+    "options": [
+      "409 Conflict",
+      "404 Not Found",
+      "400 Bad Request",
+      "502 Bad Gateway"
+    ],
+    "correctIndex": 0,
+    "explanation": "HTTP 409 Conflict indicates that the request could not be completed due to a conflict with the current state of the target resource.",
+    "active": true,
+    "id": 246
+  },
+  {
+    "category": "Programming",
+    "difficulty": "medium",
+    "question": "In algorithm analysis, what is the worst-case time complexity of QuickSort when partitioned on an array of size N=54301000 with pathological pivot selection?",
+    "options": [
+      "O(N²)",
+      "O(N)",
+      "O(log N)",
+      "O(N log N)"
+    ],
+    "correctIndex": 0,
+    "explanation": "With poor pivot selection (such as always picking the extreme element on an already sorted array), QuickSort degenerates to O(N²).",
+    "active": true,
+    "id": 247
+  },
+  {
+    "category": "Programming",
+    "difficulty": "easy",
+    "question": "Which HTTP response status code is RFC-mandated when a REST API client submits a request that conflicts with the current server resource state (e.g., duplicate transaction #67399)?",
+    "options": [
+      "404 Not Found",
+      "400 Bad Request",
+      "409 Conflict",
+      "502 Bad Gateway"
+    ],
+    "correctIndex": 2,
+    "explanation": "HTTP 409 Conflict indicates that the request could not be completed due to a conflict with the current state of the target resource.",
+    "active": true,
+    "id": 248
+  },
+  {
+    "category": "Programming",
+    "difficulty": "medium",
+    "question": "In algorithm analysis, what is the worst-case time complexity of QuickSort when partitioned on an array of size N=73785000 with pathological pivot selection?",
+    "options": [
+      "O(N²)",
+      "O(N log N)",
+      "O(N)",
+      "O(log N)"
+    ],
+    "correctIndex": 0,
+    "explanation": "With poor pivot selection (such as always picking the extreme element on an already sorted array), QuickSort degenerates to O(N²).",
+    "active": true,
+    "id": 249
+  },
+  {
+    "category": "Agriculture",
+    "difficulty": "hard",
+    "question": "In precision soil management, a test field exhibits a Cation Exchange Capacity (CEC) of 24 meq/100g. What does this property indicate about the soil?",
+    "options": [
+      "The soil's capacity to hold and exchange essential positively charged nutrient cations (Ca²⁺, Mg²⁺, K⁺)",
+      "The speed at which tractor machinery can traverse the furrow without compacting subsoil",
+      "The depth of groundwater aquifers below sea level",
+      "The exact percentage of sand grains relative to organic mulch particles"
+    ],
+    "correctIndex": 0,
+    "explanation": "CEC measures soil fertility and its capacity to retain essential nutrient cations against leaching by rainfall or irrigation.",
+    "active": true,
+    "id": 250
+  },
+  {
+    "category": "Biology",
+    "difficulty": "hard",
+    "question": "In an expanding ecological population model with carrying capacity K=1,40,99,750 individuals, what happens when population size N exceeds K?",
+    "options": [
+      "All natural predators in the ecosystem cease hunting behavior completely",
+      "The physical landmass expands logarithmically to accommodate the new population",
+      "Mortality increases and reproduction slows, bringing population size back toward or below carrying capacity",
+      "The species undergoes immediate spontaneous speciation into multiple new genera"
+    ],
+    "correctIndex": 2,
+    "explanation": "When N exceeds K, density-dependent limiting factors (food scarcity, disease, territory competition) reduce growth rate below zero.",
+    "active": true,
+    "id": 251
+  },
+  {
+    "category": "Biology",
+    "difficulty": "hard",
+    "question": "In an expanding ecological population model with carrying capacity K=94,83,750 individuals, what happens when population size N exceeds K?",
+    "options": [
+      "The physical landmass expands logarithmically to accommodate the new population",
+      "Mortality increases and reproduction slows, bringing population size back toward or below carrying capacity",
+      "The species undergoes immediate spontaneous speciation into multiple new genera",
+      "All natural predators in the ecosystem cease hunting behavior completely"
+    ],
+    "correctIndex": 1,
+    "explanation": "When N exceeds K, density-dependent limiting factors (food scarcity, disease, territory competition) reduce growth rate below zero.",
+    "active": true,
+    "id": 252
+  },
+  {
+    "category": "Biology",
+    "difficulty": "hard",
+    "question": "In an expanding ecological population model with carrying capacity K=47,08,750 individuals, what happens when population size N exceeds K?",
+    "options": [
+      "Mortality increases and reproduction slows, bringing population size back toward or below carrying capacity",
+      "All natural predators in the ecosystem cease hunting behavior completely",
+      "The physical landmass expands logarithmically to accommodate the new population",
+      "The species undergoes immediate spontaneous speciation into multiple new genera"
+    ],
+    "correctIndex": 0,
+    "explanation": "When N exceeds K, density-dependent limiting factors (food scarcity, disease, territory competition) reduce growth rate below zero.",
+    "active": true,
+    "id": 253
+  },
+  {
+    "category": "Biology",
+    "difficulty": "hard",
+    "question": "In an expanding ecological population model with carrying capacity K=83,40,750 individuals, what happens when population size N exceeds K?",
+    "options": [
+      "The physical landmass expands logarithmically to accommodate the new population",
+      "All natural predators in the ecosystem cease hunting behavior completely",
+      "The species undergoes immediate spontaneous speciation into multiple new genera",
+      "Mortality increases and reproduction slows, bringing population size back toward or below carrying capacity"
+    ],
+    "correctIndex": 3,
+    "explanation": "When N exceeds K, density-dependent limiting factors (food scarcity, disease, territory competition) reduce growth rate below zero.",
+    "active": true,
+    "id": 254
   }
 ]

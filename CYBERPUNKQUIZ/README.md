@@ -24,8 +24,8 @@ npm run dev
 # 4. Or start standard production server
 npm start
 ```
-The server will boot on `http://localhost:3000` (configurable via `.env`).
-A lightweight visual preview page is available at **`http://localhost:3000/preview`**.
+The server will boot on `http://localhost:3001` (configurable via `.env`).
+A lightweight visual preview page is available at **`http://localhost:3001/preview`**.
 
 ---
 
@@ -123,7 +123,7 @@ When the client posts an answer to `/api/v1/sessions/:id/answer`, the server ret
 Here is a minimal vanilla JavaScript snippet to connect any custom UI:
 
 ```javascript
-const API_BASE = 'http://localhost:3000/api/v1';
+const API_BASE = 'http://localhost:3001/api/v1';
 
 // 1. Start a session
 const sessionRes = await fetch(`${API_BASE}/sessions`, {
@@ -206,10 +206,10 @@ npm run q:import -- new-questions.json --replace
 
 ```bash
 # 1. Get stats & distribution warnings
-curl -H "x-admin-key: atelier-secret-admin-key" http://localhost:3000/api/v1/admin/stats
+curl -H "x-admin-key: atelier-secret-admin-key" http://localhost:3001/api/v1/admin/stats
 
 # 2. List all questions with filters
-curl -H "x-admin-key: atelier-secret-admin-key" "http://localhost:3000/api/v1/admin/questions?category=CSS&active=true"
+curl -H "x-admin-key: atelier-secret-admin-key" "http://localhost:3001/api/v1/admin/questions?category=CSS&active=true"
 
 # 3. Add a question
 curl -X POST -H "x-admin-key: atelier-secret-admin-key" -H "Content-Type: application/json" \
@@ -222,7 +222,7 @@ curl -X POST -H "x-admin-key: atelier-secret-admin-key" -H "Content-Type: applic
     "explanation": "<span> is a generic inline container with no default semantic styling.",
     "active": true
   }' \
-  http://localhost:3000/api/v1/admin/questions
+  http://localhost:3001/api/v1/admin/questions
 ```
 
 ### JSON Schema for One Valid Question

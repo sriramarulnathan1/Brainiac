@@ -8,6 +8,7 @@
 let sectorsData = [];
 let selectedSector = null;
 let sessionId = null;
+let sessionToken = '';
 let currentQuestion = null;
 let currentQuestionId = null;
 let lastAnswerResult = null;
@@ -296,11 +297,18 @@ window.handleBulkGenerate = async () => {
   }
 };
 
+function sessionHeaders(extra = {}) {
+  return sessionToken ? { ...extra, 'x-quiz-session': sessionToken } : { ...extra };
+}
+
 // Start Quiz Session for Selected Sector
 window.handleJackIn = async (sector) => {
   selectedSector = sector;
   lastAnswerResult = null;
   const playerName = document.getElementById('player-name-input')?.value.trim() || 'V_Netrunner';
+  try {
+    localStorage.setItem('technova.guestName', playerName);
+  } catch {}
   const count = parseInt(document.getElementById('count-select')?.value, 10) || 10;
 
   logTerminal(`Initiating dive into [${sector || 'ALL SECTORS'}] for ${playerName} (${count} questions)...`, 'info');
@@ -322,6 +330,7 @@ window.handleJackIn = async (sector) => {
 
     const data = await res.json();
     sessionId = data.sessionId;
+    if (data.sessionToken) sessionToken = data.sessionToken;
     sessionStats = {
       score: 0,
       streak: 0,
@@ -363,7 +372,9 @@ async function fetchNextQuestion() {
   document.getElementById('next-action-bar').style.display = 'none';
 
   try {
-    const res = await fetch(`/api/v1/sessions/${sessionId}/question`);
+    const res = await fetch(`/api/v1/sessions/${sessionId}/question`, {
+      headers: sessionHeaders()
+    });
     if (!res.ok) {
       if (res.status === 400) {
         // Session complete
@@ -375,6 +386,7 @@ async function fetchNextQuestion() {
     }
 
     currentQuestion = await res.json();
+    if (currentQuestion.sessionToken) sessionToken = currentQuestion.sessionToken;
     currentQuestionId = currentQuestion.id;
     sessionStats.currentNum = currentQuestion.number;
     updateStatsDisplay();
@@ -462,7 +474,7 @@ async function submitAnswer(selectedIndex, clickedBtn) {
   try {
     const res = await fetch(`/api/v1/sessions/${sessionId}/answer`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: sessionHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({
         questionId: currentQuestionId,
         selectedIndex: selectedIndex >= 0 ? selectedIndex : 0
@@ -470,6 +482,7 @@ async function submitAnswer(selectedIndex, clickedBtn) {
     });
 
     const result = await res.json();
+    if (result.sessionToken) sessionToken = result.sessionToken;
     lastAnswerResult = result;
 
     // Highlight correct & wrong options
@@ -515,7 +528,9 @@ async function submitAnswer(selectedIndex, clickedBtn) {
 async function showSummary() {
   clearInterval(timerInterval);
   try {
-    const res = await fetch(`/api/v1/sessions/${sessionId}/summary`);
+    const res = await fetch(`/api/v1/sessions/${sessionId}/summary`, {
+      headers: sessionHeaders()
+    });
     const sum = await res.json();
 
     document.getElementById('summary-score').textContent = sum.score;
@@ -764,6 +779,15 @@ document.getElementById('play-again-btn')?.addEventListener('click', () => {
 document.getElementById('bulk-generate-btn')?.addEventListener('click', () => {
   handleBulkGenerate();
 });
+
+// Sync guest handle from landing page if set
+try {
+  const savedGuestName = localStorage.getItem('technova.guestName')?.trim();
+  const handleInput = document.getElementById('player-name-input');
+  if (savedGuestName && handleInput) {
+    handleInput.value = savedGuestName;
+  }
+} catch {}
 
 // Initialize on Load
 loadSectors();

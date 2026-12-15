@@ -1,0 +1,23 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "CYBERPUNKQUIZ/data/questions.json"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.mjs?__route=$1"
+    },
+    {
+      "source": "/preview",
+      "destination": "/preview/index.html"
+    },
+    {
+      "source": "/preview/",
+      "destination": "/preview/index.html"
+    }
+  ]
+}
